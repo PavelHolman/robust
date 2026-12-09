@@ -2,13 +2,45 @@ product: jvm/app
 
 settings:
   ktor: enabled
+  kotlin:
+    serialization: enabled
   jvm:
-    mainClass: org.jetbrains.amper.ktor.ApplicationKt
+    mainClass: robust.MainKt
 
 dependencies:
+  # Ktor server + client (versions come from the Ktor BOM applied by `ktor: enabled`)
   - $ktor.server.core
   - $ktor.server.netty
-  - $ktor.server.config.yaml
+  - io.ktor:ktor-server-content-negotiation
+  - io.ktor:ktor-server-status-pages
+  - io.ktor:ktor-server-sse
+  - io.ktor:ktor-serialization-kotlinx-json
+  - io.ktor:ktor-client-core
+  - io.ktor:ktor-client-cio
+  - io.ktor:ktor-client-content-negotiation
+  - $kotlin.serialization.json
+
+  # Arrow: typed errors, Resource, parZip, Schedule, CircuitBreaker
+  - io.arrow-kt:arrow-core:2.2.3
+  - io.arrow-kt:arrow-fx-coroutines:2.2.3
+  - io.arrow-kt:arrow-resilience:2.2.3
+
+  # Postgres: the only coordination backend
+  - org.postgresql:postgresql:42.7.12
+  - com.zaxxer:HikariCP:7.1.0
+  - org.flywaydb:flyway-core:12.9.0
+  - org.flywaydb:flyway-database-postgresql:12.9.0
+
+  # OpenTelemetry: traces, metrics, logs over OTLP
+  - io.opentelemetry:opentelemetry-api:1.68.0
+  - io.opentelemetry:opentelemetry-sdk:1.68.0
+  - io.opentelemetry:opentelemetry-sdk-extension-autoconfigure:1.68.0
+  - io.opentelemetry:opentelemetry-exporter-otlp:1.68.0
+  - io.opentelemetry:opentelemetry-extension-kotlin:1.68.0
+  - io.opentelemetry.instrumentation:opentelemetry-ktor-3.0:2.34.0-alpha
+  - io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0:2.34.0-alpha
+  - io.opentelemetry.instrumentation:opentelemetry-logback-mdc-1.0:2.34.0-alpha
+
   - ch.qos.logback:logback-classic:1.5.38
 
 test-dependencies:

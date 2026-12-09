@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: robust
+      POSTGRES_USER: robust
+      POSTGRES_PASSWORD: robust
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U robust"]
+      interval: 2s
+      retries: 30
+
+  # Grafana + OTLP collector + Tempo (traces) + Prometheus (metrics) + Loki (logs) in one image.
+  # UI: http://localhost:3000   OTLP: 4317 (gRPC) / 4318 (HTTP)
+  otel-lgtm:
+    image: grafana/otel-lgtm:latest
+    ports: ["3000:3000", "4317:4317", "4318:4318"]
